@@ -97,6 +97,9 @@ a { color: inherit; }
 .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; color: var(--text-2); }
 .flow span.node { padding: 6px 10px; border: 1px solid var(--line-strong); border-radius: 8px; }
 
+/* Screenshots */
+.shot { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
+
 /* Project grid */
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 24px; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 14px; transition: border-color .2s, transform .2s; }

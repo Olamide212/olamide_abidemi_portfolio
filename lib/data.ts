@@ -6,19 +6,19 @@ export const profile = {
   initials: "TAO",
   title: "Full Stack Software Engineer",
   location: "Osogbo, Nigeria",
-  availability: "Open to remote full stack roles",
+  availability: "Open to remote roles and hybrid in Lagos",
   email: "abidemiola74@gmail.com",
   phone: "+234 904 356 7483",
   github: "https://github.com/olamide212",
-  linkedin: "", // TODO: add your profile link, e.g. https://www.linkedin.com/in/your-name
+  linkedin: "https://www.linkedin.com/in/taiwo-abidemi-olamide",
   cvUrl: "", // TODO: drop your CV PDF in /public (e.g. /cv.pdf) and put the path here
   intro:
-    "Full Stack Software Engineer working in React, Next.js, TypeScript and Node.js on PostgreSQL. Founder and lead engineer of GetZavi, an AI-powered marketplace that runs inside WhatsApp, with live payment splitting and wallets.",
+    "Full Stack Software Engineer working in React, Next.js, TypeScript and Node.js on PostgreSQL. Founder and lead engineer of GetZavi, an AI-powered marketplace that runs inside WhatsApp, with payment splitting, wallets and nationwide money transfers.",
 };
 
 export const stats = [
-  { value: "8+ yrs", label: "in tech, from design to engineering" },
-  { value: "3 cities", label: "GetZavi live in Osogbo, Lagos, Ibadan" },
+  { value: "7 yrs", label: "building for the web, from design to engineering" },
+  { value: "3 cities", label: "GetZavi live in Lagos, Osogbo and Ibadan" },
   { value: "9+ clients", label: "production websites, incl. a federal agency" },
   { value: "Web + mobile", label: "Next.js and React Native/Expo" },
 ];
@@ -27,11 +27,13 @@ export const featured = {
   name: "GetZavi",
   role: "Founder & Lead Engineer",
   url: "https://getzavi.store",
+  image: "/projects/getzavi.webp",
   summary:
     "A WhatsApp-native, AI-powered marketplace connecting customers, vendors and delivery riders. Customers order food, groceries, pharmacy items and home services by chatting or sending a voice note.",
   highlights: [
     "Conversational recommendations and upselling with OpenAI embeddings and pgvector semantic search",
     "Instant payment splitting to every vendor and rider with Paystack Subaccounts and Multi-Split",
+    "Send money to any bank in Nigeria, straight from WhatsApp",
     "Voice-note ordering via AssemblyAI, with English and Yoruba support",
     "Multi-vendor routing, inventory substitution and scheduled reminders on Redis/Bull queues",
   ],
@@ -45,30 +47,59 @@ export const featured = {
   ],
 };
 
-export const projects = [
+type Project = {
+  tag: string;
+  name: string;
+  description: string;
+  stack: string;
+  url?: string;
+  image?: string; // screenshot in /public/projects, 1372 × 857
+};
+
+export const projects: Project[] = [
   {
     tag: "Fintech · Contract",
-    name: "Qwicker App (Fintech Application)",
+    name: "QwickerApp",
     url: "https://www.qwickerapp.com/",
+    image: "/projects/qwickerapp.webp",
     description:
-      "A fintech application focusing on Instant money transfer and Bill payments. This application consists of the Users Web/mobile App, Admin/Merchant Dashboard",
+      "A fintech app for instant money transfers and bill payments. I worked on the frontend, including broadcast messaging and audience targeting in the admin dashboard.",
     stack: "React · Next.js · TypeScript",
   },
   {
-    tag: "Ecommerce · Contract",
-    name: "Dagan Africa Market",
-     url: "https://www.daganmarket.com/",
+    tag: "E-commerce · Contract",
+    name: "Dagan African Market",
+    url: "https://www.daganmarket.com/",
+    image: "/projects/dagan-african-market.webp",
     description:
-      "A Shop African online store that sells groceries, spices, beauty products and fashion in Clarksville, TN, United state. this application consists of the web application, mobile application and the complete admin dashboard",
+      "An online store selling African groceries, spices, beauty products and fashion across the US. I built the web app, mobile app and admin dashboard.",
     stack: "React · Next.js · TypeScript",
   },
   {
-    tag: "Ecommerce Retail Software · Personal Project",
+    tag: "Client project",
+    name: "Arismile Holdings",
+    url: "https://www.arismileholdings.com/",
+    image: "/projects/arismile-holdings.webp",
+    description:
+      "Corporate websites for an engineering and construction group and its subsidiaries.",
+    stack: "React · Next.js · TypeScript",
+  },
+  {
+    tag: "Client project",
+    name: "Cadillac Security",
+    url: "https://www.cadillacsecurity.com.ng/",
+    image: "/projects/cadillac-security.webp",
+    description:
+      "A corporate website for a private security company, with service pages and an assessment request flow.",
+    stack: "React · Next.js · TypeScript",
+  },
+  {
+    tag: "Retail software · Personal project",
     name: "DoatMart",
-     url: "https://doatmart.com/",
+    // url: "https://doatmart.com/", // not loading on 31 Dec 2026, add back once the site is up
     description:
-      "Ais a retail operating system built for West African businesses—including groceries, pharmacies, restaurants, and salons—that unifies point-of-sale (POS), online storefronts, branded mobile apps, and multi-branch inventory under a single catalogue. Instead of stitching together separate tills, websites, and spreadsheets, merchants manage stock, orders, staff permissions, and sales reporting from one central system.",
-    stack: "Node.js, Prisma, React · Next.js · TypeScript",
+      "A retail system for West African shops, restaurants and salons. It brings point of sale, online store, stock, staff permissions and sales reports into one place.",
+    stack: "Node.js · Prisma · React · Next.js · TypeScript",
   },
   {
     tag: "Client project",
@@ -76,22 +107,6 @@ export const projects = [
     description:
       "A WhatsApp exchange bot that verifies deposits by transaction ID on Etherscan, TronGrid and Blockstream, then pays out Naira automatically.",
     stack: "Node.js · Prisma · Bull · Paystack Transfers",
-  },
-  {
-    tag: "Client project",
-    name: "A corporate website for Arismile Holdings and its subsidiaries websites",
-         url: "https://www.arismileholdings.com/",
-    description:
-      "Arismile Holdings is a preeminent, indigenous powerhouse in Engineering, Procurement and Construction (EPC), redefined by a legacy of technical precision and a vision for continental transformation. We operate at the nexus of Africa’s most critical sectors - Mining, Energy, Oil & Gas and Digital Infrastructure - orchestrating complex projects that bridge the gap between resource potential and industrial reality.",
-       stack: "React · Next.js · TypeScript",
-  },
-  {
-    tag: "Client project",
-    name: "A corporate website for Cardillac Security",
-         url: "https://www.cadillacsecurity.com.ng/",
-    description:
-      "A foremost premium private security organization engineered to mitigate risks and protect high-value assets in an increasingly complex global environment.",
-       stack: "React · Next.js · TypeScript",
   },
   {
     tag: "Mobile app",
@@ -110,7 +125,7 @@ export const projects = [
 ];
 
 export const experience = [
-  { role: "Founder, CEO & Lead Engineer", org: "Oatchip Ltd (GetZavi)", dates: "Present" },
+  { role: "Founder & Lead Engineer", org: "GetZavi (Oatchip Ltd)", dates: "Mar 2026 – Present" },
   { role: "Frontend Developer (Contract)", org: "Qwicker App Fintech · Remote", dates: "Apr 2024 – Jun 2026" },
   { role: "Frontend & Mobile App Developer (Contract)", org: "WOSA Fintech · Remote", dates: "Mar 2025 – Oct 2025" },
   { role: "Full Stack Developer", org: "Kaltech Consultancy (USA) · Remote", dates: "Mar 2024 – Jan 2025" },

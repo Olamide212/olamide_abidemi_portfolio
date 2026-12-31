@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { profile, stats, featured, projects, experience, skills } from "@/lib/data";
 
 export default function Home() {
@@ -51,7 +52,7 @@ export default function Home() {
               <span className="eyebrow mono">01 — Selected work</span>
               <h2 className="display">Things I&apos;ve built</h2>
             </div>
-            <p>Products where I owned the stack: data model, APIs, background jobs, integrations and the interface.</p>
+            <p>My own products, contract work and client websites, from database to interface.</p>
           </div>
 
           <article className="featured">
@@ -68,12 +69,12 @@ export default function Home() {
               <div className="chips mono">
                 {featured.stack.map((t) => <span key={t} className="chip">{t}</span>)}
               </div>
-              
               <a href={featured.url} className="btn btn-outline-accent" style={{ alignSelf: "flex-start" }} target="_blank" rel="noopener noreferrer">
                 Visit getzavi.store
               </a>
             </div>
             <div className="featured-side">
+              <Image src={featured.image} alt="GetZavi website homepage" width={1372} height={857} sizes="(max-width: 900px) 100vw, 420px" className="shot" priority />
               <div className="chat" role="img" aria-label="Example GetZavi order conversation on WhatsApp">
                 <div className="chat-head">
                   <span className="chat-avatar" aria-hidden="true">Z</span>
@@ -100,16 +101,18 @@ export default function Home() {
           <div className="grid">
             {projects.map((p) => (
               <article key={p.name} className="card">
+                {p.image && (
+                  <Image src={p.image} alt={`${p.name} website homepage`} width={1372} height={857} sizes="(max-width: 960px) 100vw, 560px" className="shot" />
+                )}
                 <span className="card-tag mono">{p.tag}</span>
                 <h3 className="display">{p.name}</h3>
                 <p>{p.description}</p>
                 <span className="card-stack mono">{p.stack}</span>
                 {p.url && (
-  <div><a href={p.url} className="btn btn-outline-accent" style={{ alignSelf: "flex-start" }} target="_blank" rel="noopener noreferrer">
-                visit site
-              </a></div>
+                  <a href={p.url} className="btn btn-outline-accent" style={{ alignSelf: "flex-start" }} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${p.name}`}>
+                    Visit site
+                  </a>
                 )}
-              
               </article>
             ))}
           </div>
@@ -162,7 +165,7 @@ export default function Home() {
                 <a href={profile.linkedin} className="btn btn-dark-outline" target="_blank" rel="noopener noreferrer">LinkedIn</a>
               )}
             </div>
-            <span>{profile.phone} · {profile.location} · Available for remote work across time zones</span>
+            <span>{profile.phone} · {profile.location} · Available for remote work across time zones and hybrid work in Lagos</span>
           </div>
           <p className="footer">© {new Date().getFullYear()} {profile.name}</p>
         </section>
