@@ -112,7 +112,7 @@ export const projects: Project[] = [
     tag: "Mobile app",
     name: "Bondies",
     description:
-      "A social and dating app with a reusable identity-verification flow and custom native tab navigation.",
+      "A dating app where AI suggests profiles, drafts ice breakers and messages, and can reply for a user until they take over. Includes a reusable identity-verification flow.",
     stack: "React Native · Expo · Redux",
   },
   {
@@ -135,7 +135,7 @@ export const experience = [
 ];
 
 export const skills = [
-  { group: "Frontend", items: "React, Next.js, TypeScript, Vue.js" },
+  { group: "Frontend", items: "React, Next.js, TypeScript, Tailwind CSS, Vue.js" },
   { group: "Backend", items: "Node.js, Express, REST APIs, webhooks" },
   { group: "Data", items: "PostgreSQL, Prisma, Redis, Bull, MongoDB, Supabase" },
   { group: "Mobile", items: "React Native, Expo, Expo Router, Redux" },
